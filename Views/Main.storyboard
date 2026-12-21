@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25509" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="NAV-001">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25507"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Navigation Controller-->
+        <scene sceneID="SCN-NAV">
+            <objects>
+                <navigationController id="NAV-001" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="NAV-BAR">
+                        <rect key="frame" x="0.0" y="59" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="LIST-001" kind="relationship" relationship="rootViewController" id="ROOT-001"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="NAV-FR" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-2259" y="175"/>
+        </scene>
+        <!--CineFinder-->
+        <scene sceneID="SCN-LIST">
+            <objects>
+                <viewController storyboardIdentifier="ListViewController" id="LIST-001" customClass="ListViewController" customModule="CineFinder" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="LIST-VIEW">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="112" estimatedRowHeight="112" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="MOVIE-TABLE">
+                                <rect key="frame" x="0.0" y="113" width="393" height="705"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <searchBar key="tableFooterView" contentMode="redraw" id="OgX-3M-rwj">
+                                    <rect key="frame" x="0.0" y="190" width="393" height="44"/>
+                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
+                                    <textInputTraits key="textInputTraits"/>
+                                    <connections>
+                                        <outlet property="delegate" destination="LIST-001" id="4gi-fH-sXf"/>
+                                    </connections>
+                                </searchBar>
+                                <prototypes>
+                                    <tableViewCell contentMode="scaleToFill" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="Movie Cell" rowHeight="112" id="MOVIE-CELL" customClass="MovieViewCell" customModule="CineFinder" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="393" height="112"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="MOVIE-CELL" id="CELL-CONTENT">
+                                            <rect key="frame" x="0.0" y="0.0" width="362.66666666666669" height="112"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="CELL-POSTER">
+                                                    <rect key="frame" x="12" y="8" width="64" height="96"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="96" id="POSTER-H"/>
+                                                        <constraint firstAttribute="width" constant="64" id="POSTER-W"/>
+                                                    </constraints>
+                                                </imageView>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Movie title" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CELL-TITLE">
+                                                    <rect key="frame" x="89.999999999999986" y="30" width="244.66666666666663" height="20.333333333333329"/>
+                                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Year" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" translatesAutoresizingMaskIntoConstraints="NO" id="CELL-YEAR">
+                                                    <rect key="frame" x="90" y="55.333333333333336" width="28.666666666666671" height="17.000000000000007"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                    <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                </label>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="CELL-POSTER" firstAttribute="leading" secondItem="CELL-CONTENT" secondAttribute="leading" constant="12" id="C1"/>
+                                                <constraint firstItem="CELL-POSTER" firstAttribute="centerY" secondItem="CELL-CONTENT" secondAttribute="centerY" id="C2"/>
+                                                <constraint firstItem="CELL-TITLE" firstAttribute="leading" secondItem="CELL-POSTER" secondAttribute="trailing" constant="14" id="C3"/>
+                                                <constraint firstItem="CELL-TITLE" firstAttribute="top" secondItem="CELL-CONTENT" secondAttribute="top" constant="30" id="C4"/>
+                                                <constraint firstItem="CELL-TITLE" firstAttribute="trailing" secondItem="CELL-CONTENT" secondAttribute="trailing" constant="-28" id="C5"/>
+                                                <constraint firstItem="CELL-YEAR" firstAttribute="leading" secondItem="CELL-TITLE" secondAttribute="leading" id="C6"/>
+                                                <constraint firstItem="CELL-YEAR" firstAttribute="top" secondItem="CELL-TITLE" secondAttribute="bottom" constant="5" id="C7"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="movieImageView" destination="CELL-POSTER" id="OUT-POSTER"/>
+                                            <outlet property="titleLabel" destination="CELL-TITLE" id="OUT-TITLE"/>
+                                            <outlet property="yearLabel" destination="CELL-YEAR" id="OUT-YEAR"/>
+                                            <segue destination="DETAIL-001" kind="show" identifier="showDetail" id="SEGUE-DETAIL"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                                <sections/>
+                                <connections>
+                                    <outlet property="dataSource" destination="LIST-001" id="TABLE-DS"/>
+                                    <outlet property="delegate" destination="LIST-001" id="TABLE-DEL"/>
+                                </connections>
+                            </tableView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MWO-78-7rG">
+                                <rect key="frame" x="16" y="295" width="361" height="45"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="LIST-SAFE"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="MOVIE-TABLE" firstAttribute="top" secondItem="LIST-SAFE" secondAttribute="top" id="L1"/>
+                            <constraint firstItem="MOVIE-TABLE" firstAttribute="leading" secondItem="LIST-SAFE" secondAttribute="leading" id="L2"/>
+                            <constraint firstItem="MOVIE-TABLE" firstAttribute="trailing" secondItem="LIST-SAFE" secondAttribute="trailing" id="L3"/>
+                            <constraint firstItem="MOVIE-TABLE" firstAttribute="bottom" secondItem="LIST-SAFE" secondAttribute="bottom" id="L4"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="CineFinder" id="LIST-NAVITEM"/>
+                    <connections>
+                        <outlet property="messageLabel" destination="MWO-78-7rG" id="xqk-xx-fz2"/>
+                        <outlet property="searchBar" destination="OgX-3M-rwj" id="1L2-dk-ATk"/>
+                        <outlet property="tableView" destination="MOVIE-TABLE" id="OUT-TABLE"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="LIST-FR" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-1385.4961832061067" y="174.64788732394368"/>
+        </scene>
+        <!--Movie details-->
+        <scene sceneID="SCN-DETAIL">
+            <objects>
+                <viewController storyboardIdentifier="DetailViewController" id="DETAIL-001" customClass="DetailViewController" customModule="CineFinder" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="DETAIL-VIEW">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="DETAIL-SCROLL">
+                                <rect key="frame" x="0.0" y="113" width="393" height="705"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="DETAIL-STACK">
+                                        <rect key="frame" x="20" y="19.999999999999972" width="353" height="483.33333333333326"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="DETAIL-POSTER">
+                                                <rect key="frame" x="96.666666666666686" y="0.0" width="160" height="230"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="230" id="DPOST-H"/>
+                                                    <constraint firstAttribute="width" constant="160" id="DPOST-W"/>
+                                                </constraints>
+                                            </imageView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Movie title" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="DETAIL-TITLE">
+                                                <rect key="frame" x="118.66666666666666" y="241.99999999999997" width="115.66666666666666" height="28.666666666666657"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Year" textAlignment="center" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DETAIL-YEAR">
+                                                <rect key="frame" x="161.33333333333334" y="282.66666666666669" width="30.333333333333343" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Genre" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="DETAIL-GENRE">
+                                                <rect key="frame" x="155.66666666666666" y="312.66666666666669" width="41.666666666666657" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Director" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="DETAIL-DIRECTOR">
+                                                <rect key="frame" x="149" y="342.66666666666669" width="55.333333333333343" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Actors" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="DETAIL-ACTORS">
+                                                <rect key="frame" x="154.33333333333334" y="372.66666666666669" width="44.666666666666657" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Runtime" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DETAIL-RUNTIME">
+                                                <rect key="frame" x="148.33333333333334" y="402.66666666666663" width="56.666666666666657" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="IMDb rating" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DETAIL-RATING">
+                                                <rect key="frame" x="132.33333333333334" y="432.66666666666663" width="88.333333333333343" height="19.333333333333314"/>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Plot / synopsis" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="DETAIL-PLOT">
+                                                <rect key="frame" x="124" y="464" width="105" height="19.333333333333314"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                            </label>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="353" id="STACK-W"/>
+                                        </constraints>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="DETAIL-STACK" firstAttribute="top" secondItem="DETAIL-SCROLL" secondAttribute="top" constant="20" id="S1"/>
+                                    <constraint firstItem="DETAIL-STACK" firstAttribute="leading" secondItem="DETAIL-SCROLL" secondAttribute="leading" constant="20" id="S2"/>
+                                    <constraint firstAttribute="trailing" secondItem="DETAIL-STACK" secondAttribute="trailing" constant="20" id="S3"/>
+                                    <constraint firstAttribute="bottom" secondItem="DETAIL-STACK" secondAttribute="bottom" constant="20" id="S4"/>
+                                    <constraint firstItem="DETAIL-STACK" firstAttribute="width" secondItem="DETAIL-SCROLL" secondAttribute="width" constant="-40" id="S5"/>
+                                </constraints>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="DETAIL-SAFE"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="DETAIL-SCROLL" firstAttribute="top" secondItem="DETAIL-SAFE" secondAttribute="top" id="D1"/>
+                            <constraint firstItem="DETAIL-SCROLL" firstAttribute="leading" secondItem="DETAIL-SAFE" secondAttribute="leading" id="D2"/>
+                            <constraint firstItem="DETAIL-SCROLL" firstAttribute="trailing" secondItem="DETAIL-SAFE" secondAttribute="trailing" id="D3"/>
+                            <constraint firstItem="DETAIL-SCROLL" firstAttribute="bottom" secondItem="DETAIL-SAFE" secondAttribute="bottom" id="D4"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Movie details" id="DETAIL-NAVITEM"/>
+                    <connections>
+                        <outlet property="actorsLabel" destination="DETAIL-ACTORS" id="DOUT-ACTORS"/>
+                        <outlet property="directorLabel" destination="DETAIL-DIRECTOR" id="DOUT-DIRECTOR"/>
+                        <outlet property="genreLabel" destination="DETAIL-GENRE" id="DOUT-GENRE"/>
+                        <outlet property="plotLabel" destination="DETAIL-PLOT" id="DOUT-PLOT"/>
+                        <outlet property="posterImageView" destination="DETAIL-POSTER" id="DOUT-POSTER"/>
+                        <outlet property="ratingLabel" destination="DETAIL-RATING" id="DOUT-RATING"/>
+                        <outlet property="runtimeLabel" destination="DETAIL-RUNTIME" id="DOUT-RUNTIME"/>
+                        <outlet property="titleLabel" destination="DETAIL-TITLE" id="DOUT-TITLE"/>
+                        <outlet property="yearLabel" destination="DETAIL-YEAR" id="DOUT-YEAR"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="DETAIL-FR" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-469" y="175"/>
+        </scene>
+    </scenes>
+    <resources>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
